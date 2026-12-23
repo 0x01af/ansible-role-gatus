@@ -26,14 +26,16 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 > If your own project doesn't use `playbook_action`, than the Ansible role works as expected: It only bootstraps the options.
 
 ## Configuration
-Customize the deployed software by overriding the role's variables in your inventory. Ensure you mirror the dictionary structure defined in `defaults/main.yaml`.
+Customize the deployed software by overriding the role's variables in your inventory.
+
+> [!IMPORTANT]
+> Ensure you mirror the dictionary structure defined in `defaults/main.yaml`.
 
 | Variable | Default Value | Description |
 | --- | --- | --- |
 | version | 'v5.37.0' | Pinned version of Gatus, which should be installed (see available versions at https://github.com/TwiN/gatus). |
 | namespace | "test" | Please change to mode 'prod' as soon as your productive usage starts. It means, that some configuration will be activated (e.g. cert-manager rolls out a public valid certificate). |
 | frontend.fqdn | "gatus.local" | FQDN of Gatus Frontend |
-
 
 ## Requirements
 This role needs following prerequisites:
