@@ -1,0 +1,64 @@
+---
+argument_specs:
+  main:
+    short_description: "Main tasks of role 'Gatus'"
+    description:
+      - "These are the main tasks of role 'Gatus'."
+      - Role is designed to work with cloudia-4man orchestration (github.com/0x01af/cloudia-4man), but could also be used in any playbook.
+      - If playbook_action is not defined, role executes all bootstrap tasks by default (see bootstrap.yaml).
+    author:
+      - Olaf Sonderegger (github.com/0x01af)
+    options:
+      gatus:
+        type: "dict"
+        description: "Role's essential facts"
+        required: false
+        # version_added: '0.0.1'
+        default: # needs to match with /defaults/main.yaml
+          version: 'v5.37.0'
+          namespace: "gatus"
+          mode: "test"
+          frontend:
+            fqdn: "gatus.local"
+          alerting:
+          endpoints: []
+        options:
+          version:
+            type: "str"
+            required: true
+            description: "Version of Gatus"
+          namespace:
+            type: "str"
+            required: true
+            description: "K8s Namespace of Gatus"
+          mode:
+            type: "str"
+            choices:
+              - "prod"
+              - "test"
+            required: true
+            description: "Mode of Gatus (prod or test)"
+          frontend:
+            type: "dict"
+            required: true
+            options:
+              fqdn:
+                type: "str"
+                required: true
+                description: "FQDN to the frontend of Gatus"
+          alerting:
+            type: "dict"
+            required: false
+            options:
+              homeassistant:
+                type: "dict"
+                required: false
+                options:
+                  url:
+                    type: "str"
+                    required: true
+                    description: "URL to the API of Homeassistant"
+          endpoints:
+            type: "list"
+            required: false
+            elements: "dict"
