@@ -1,2 +1,12 @@
+---
+galaxy_info:
+  author: Olaf Sonderegger (0x01af)
+  description: Chief Architect / private developer
+  company: none
+  license: Apache-2.0
+  min_ansible_version: 2.11
+  galaxy_tags:
+    - Monitoring
+
 dependencies:
   - role: helper_k8s_ingress_detector 
