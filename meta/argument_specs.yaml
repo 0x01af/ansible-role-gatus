@@ -20,7 +20,7 @@ argument_specs:
           mode: "test"
           frontend:
             fqdn: "gatus.local"
-          alerting:
+          alerting: {}
           endpoints: []
         options:
           version:
