@@ -8,7 +8,7 @@ An Ansible role for deploying and operating
 
 ## Deployment Options
 This role can deploy and operate following options:
-* self-hosted Kubernetes deployment
+* Kubernetes Deployment (stateless)
 
 > [!IMPORTANT]
 > Please configure the role by setting the corresponding variables in your inventory.
@@ -18,8 +18,6 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 | `playbook_action` Value | Description |
 | --- | --- |
 | **bootstrap** (default) | install/update/configure, it's the production-ready default behavior |
-| **housekeeping** | save/backup/clean logs/remove temporary |
-| **shutdown** | save/backup/stop |
 | **uninstall** | save/backup/stop/uninstall/remove files |
 
 > [!NOTE]
@@ -29,7 +27,31 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 Customize the deployed software by overriding the role's variables in your inventory.
 
 > [!IMPORTANT]
-> Ensure you mirror the dictionary structure defined in `defaults/main.yaml`.
+> Make sure to copy the following dictionary structure into your inventory and override at least all variables defined in `defaults/main.yaml`.
+
+```yaml
+gatus:
+  version: 'v5.37.0'
+  namespace: "gatus"
+  mode: "test"
+  frontend:
+    fqdn: "gatus.local"
+  alerting:
+    homeassistant:
+      url: "http://home-assistant-service.home-assistant.svc.cluster.local:8123"
+  endpoints:
+    - name: "example"
+      url: "https://example.org"
+      interval: "60s"
+      conditions:
+        - "[STATUS] == 200"
+        - "[BODY] == pat(*<h1>Example Domain</h1>*)"
+      alerts:
+        - type: "homeassistant"
+          failure_threshold: 1
+          success_threshold: 1
+          send_on_resolved: "true"
+```
 
 | Variable | Default Value | Description |
 | --- | --- | --- |
