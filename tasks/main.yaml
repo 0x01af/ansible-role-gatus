@@ -1,9 +1,9 @@
 ---
 - name: 'Run playbook action of role'
-  when: playbook_action in ['bootstrap', 'housekeeping', 'uninstall']
+  when: playbook_action in ['bootstrap', 'uninstall']
   ansible.builtin.include_tasks: "{{ playbook_action }}.yaml"
 
 - name: 'If playbook action is not available'
-  when: playbook_action not in ['bootstrap', 'housekeeping', 'uninstall']
+  when: playbook_action not in ['bootstrap', 'uninstall']
   ansible.builtin.debug:
     msg: "INFO: Playbook action '{{ playbook_action }}' is not available! Role accepts: bootstrap, housekeeping, uninstall"
