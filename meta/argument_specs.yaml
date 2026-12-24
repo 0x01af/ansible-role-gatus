@@ -62,3 +62,7 @@ argument_specs:
             type: "list"
             required: true
             elements: "dict"
+      vault_gatus:
+        type: "dict"
+        description: "Role's secret facts"
+        required: true
