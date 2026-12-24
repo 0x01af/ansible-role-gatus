@@ -48,7 +48,7 @@ argument_specs:
                 description: "FQDN to the frontend of Gatus"
           alerting:
             type: "dict"
-            required: false
+            required: true
             options:
               homeassistant:
                 type: "dict"
@@ -60,5 +60,5 @@ argument_specs:
                     description: "URL to the API of Homeassistant"
           endpoints:
             type: "list"
-            required: false
+            required: true
             elements: "dict"
