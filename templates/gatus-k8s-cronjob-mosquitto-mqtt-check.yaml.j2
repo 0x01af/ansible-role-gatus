@@ -1,0 +1,60 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gatus-cronjob-mosquitto-check
+  namespace: {{ gatus.namespace }}
+  labels:
+    app: gatus-cronjob-mosquitto-check
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  startingDeadlineSeconds: 60
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 30
+      template:
+        metadata:
+          labels:
+            app: gatus-cronjob-mosquitto-check
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: mosquitto-mqtt-test
+              image: eclipse-mosquitto:2
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  START_MS=$(date +%s000)
+                  if mosquitto_sub -h "${MQTT_HOST}" -p "${MQTT_PORT}" -t "${MQTT_TOPIC}" -C 1 -W "${MQTT_TIMEOUT}" >/dev/null 2>&1; then
+                    END_MS=$(date +%s000)
+                    DUR_MS=$((END_MS - START_MS))
+                    wget -q -O- --post-data="" \
+                      "${GATUS_EXTERNAL_URL}?success=true&duration=${DUR_MS}ms" >/dev/null
+                  else
+                    wget -q -O- --post-data="" \
+                      "${GATUS_EXTERNAL_URL}?success=false" >/dev/null
+                    exit 1
+                  fi
+              env:
+                - name: MQTT_HOST
+                  value: "{{ gatus.endpoints[mosquitto-mqtt].fqdn }}"
+                - name: MQTT_PORT
+                  value: "{{ gatus.endpoints[mosquitto-mqtt].port }}"
+                - name: MQTT_TOPIC
+                  value: "$SYS/broker/uptime"
+                - name: MQTT_TIMEOUT
+                  value: "10"
+                - name: GATUS_EXTERNAL_URL
+                  value: "http://gatus.monitoring.svc.cluster.local:8080/api/v1/endpoints/mqtt-mosquitto-broker-check/external"
+              resources:
+                requests:
+                  cpu: "25m"
+                  memory: "32Mi"
+                limits:
+                  cpu: "100m"
+                  memory: "64Mi"
